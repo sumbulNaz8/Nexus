@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type BadgeVariant = 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'error' | 'gray';
+export type BadgeVariant = 'primary' | 'secondary' | 'accent' | 'success' | 'warning' | 'error' | 'gray' | 'outline';
 export type BadgeSize = 'sm' | 'md' | 'lg';
 
 interface BadgeProps {
@@ -19,26 +19,27 @@ export const Badge: React.FC<BadgeProps> = ({
   className = '',
 }) => {
   const variantClasses = {
-    primary: 'bg-primary-100 text-primary-800',
-    secondary: 'bg-secondary-100 text-secondary-800',
-    accent: 'bg-accent-100 text-accent-800',
-    success: 'bg-success-50 text-success-700',
-    warning: 'bg-warning-50 text-warning-700',
-    error: 'bg-error-50 text-error-700',
-    gray: 'bg-gray-100 text-gray-800',
+    primary: 'bg-amber-100 text-[#2F8F6B] border border-amber-200',
+    secondary: 'bg-slate-100 text-[#2F8F6B] border border-slate-200',
+    accent: 'bg-violet-100 text-[#2F8F6B] border border-violet-200',
+    success: 'bg-green-100 text-[#2F8F6B] border border-green-200',
+    warning: 'bg-amber-100 text-[#2F8F6B] border border-amber-200',
+    error: 'bg-red-100 text-red-700 border border-red-200',
+    gray: 'bg-gray-100 text-gray-700 border border-gray-200',
+    outline: 'border border-[#2F8F6B] text-[#2F8F6B] bg-transparent'
   };
-  
+
   const sizeClasses = {
     sm: 'text-xs px-2 py-0.5',
     md: 'text-sm px-2.5 py-0.5',
     lg: 'text-base px-3 py-1',
   };
-  
-  const roundedClass = rounded ? 'rounded-full' : 'rounded';
-  
+
+  const roundedClass = rounded ? 'rounded-full' : 'rounded-lg';
+
   return (
     <span
-      className={`inline-flex items-center font-medium ${roundedClass} ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center font-medium ${variantClasses[variant]} ${sizeClasses[size]} ${roundedClass} ${className}`}
     >
       {children}
     </span>

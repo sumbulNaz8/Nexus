@@ -1,3 +1,12 @@
+@import './styles/theme.css';
+@import 'react-big-calendar/lib/css/react-big-calendar.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    font-family: var(--font-family-sans);
+  }
+}

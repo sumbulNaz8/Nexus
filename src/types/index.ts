@@ -68,6 +68,35 @@ export interface Document {
   ownerId: string;
 }
 
+export interface Meeting {
+  id: string;
+  title: string;
+  description: string;
+  startTime: string;
+  endTime: string;
+  status: 'confirmed' | 'rescheduled' | 'cancelled';
+  participants?: string[];
+  createdAt: string;
+}
+
+export interface AvailabilitySlot {
+  id: string;
+  title: string;
+  description: string;
+  startTime: string;
+  endTime: string;
+}
+
+export interface MeetingRequest {
+  id: string;
+  title: string;
+  description: string;
+  startTime: string;
+  endTime: string;
+  status: 'pending' | 'accepted' | 'declined';
+  createdAt: string;
+}
+
 export interface AuthContextType {
   user: User | null;
   login: (email: string, password: string, role: UserRole) => Promise<void>;

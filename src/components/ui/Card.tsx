@@ -5,6 +5,7 @@ interface CardProps {
   className?: string;
   onClick?: () => void;
   hoverable?: boolean;
+  variant?: 'default' | 'elevated' | 'outlined';
 }
 
 export const Card: React.FC<CardProps> = ({
@@ -12,13 +13,22 @@ export const Card: React.FC<CardProps> = ({
   className = '',
   onClick,
   hoverable = false,
+  variant = 'default',
 }) => {
-  const hoverableClass = hoverable ? 'transform hover:-translate-y-1 transition-transform duration-300 cursor-pointer' : '';
+  // Variant styles based on the theme
+  const variantStyles = {
+    default: 'bg-[#F9FBFA] shadow-soft', // Light card background
+    elevated: 'bg-[#FFFFFF] shadow-luxury', // White card background with luxury shadow
+    outlined: 'bg-[#F6FBF8] border border-gray-200 shadow-sm', // Very light green with subtle border
+  };
+
+  const baseClasses = 'overflow-hidden transition-all duration-300 rounded-2xl';
+  const hoverableClass = hoverable ? 'hover:shadow-luxury hover:-translate-y-1 cursor-pointer' : ''; // Luxury lift effect
   const clickableClass = onClick ? 'cursor-pointer' : '';
-  
+
   return (
-    <div 
-      className={`bg-white rounded-lg shadow-md overflow-hidden ${hoverableClass} ${clickableClass} ${className}`}
+    <div
+      className={`${baseClasses} ${variantStyles[variant]} ${hoverableClass} ${clickableClass} ${className}`}
       onClick={onClick}
     >
       {children}
@@ -36,7 +46,7 @@ export const CardHeader: React.FC<CardHeaderProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`px-6 py-4 border-b border-gray-200 ${className}`}>
+    <div className={`px-6 py-4 border-b border-gray-200 text-[#2F8F6B] ${className}`}>
       {children}
     </div>
   );
@@ -52,7 +62,7 @@ export const CardBody: React.FC<CardBodyProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`px-6 py-4 ${className}`}>
+    <div className={`p-6 text-[#2E2E2E] ${className}`}>
       {children}
     </div>
   );
@@ -68,7 +78,7 @@ export const CardFooter: React.FC<CardFooterProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`px-6 py-4 border-t border-gray-200 ${className}`}>
+    <div className={`px-6 py-4 border-t border-gray-200 text-[#2F8F6B] ${className}`}>
       {children}
     </div>
   );

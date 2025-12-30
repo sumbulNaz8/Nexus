@@ -24,14 +24,14 @@ export const Avatar: React.FC<AvatarProps> = ({
     lg: 'h-12 w-12',
     xl: 'h-16 w-16',
   };
-  
+
   const statusColors = {
-    online: 'bg-success-500',
-    offline: 'bg-gray-400',
-    away: 'bg-warning-500',
-    busy: 'bg-error-500',
+    online: 'bg-green-500',
+    offline: 'bg-gray-500',
+    away: 'bg-amber-500',
+    busy: 'bg-red-500',
   };
-  
+
   const statusSizes = {
     xs: 'h-1.5 w-1.5',
     sm: 'h-2 w-2',
@@ -39,7 +39,7 @@ export const Avatar: React.FC<AvatarProps> = ({
     lg: 'h-3 w-3',
     xl: 'h-4 w-4',
   };
-  
+
   return (
     <div className={`relative inline-block ${className}`}>
       <img
@@ -53,10 +53,10 @@ export const Avatar: React.FC<AvatarProps> = ({
           target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(alt)}&background=random`;
         }}
       />
-      
+
       {status && (
-        <span 
-          className={`absolute bottom-0 right-0 block rounded-full ring-2 ring-white ${statusColors[status]} ${statusSizes[size]}`}
+        <span
+          className={`absolute bottom-0 right-0 block rounded-full ring-2 ring-[#0B3D2E] ${statusColors[status]} ${statusSizes[size]}`}
         />
       )}
     </div>

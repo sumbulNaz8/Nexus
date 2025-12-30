@@ -5,6 +5,7 @@ import { Input } from '../../components/ui/Input';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Avatar } from '../../components/ui/Avatar';
+import { Link } from 'react-router-dom';
 
 const deals = [
   {
@@ -51,17 +52,17 @@ const deals = [
 export const DealsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStatus, setSelectedStatus] = useState<string[]>([]);
-  
+
   const statuses = ['Due Diligence', 'Term Sheet', 'Negotiation', 'Closed', 'Passed'];
-  
+
   const toggleStatus = (status: string) => {
-    setSelectedStatus(prev => 
+    setSelectedStatus(prev =>
       prev.includes(status)
         ? prev.filter(s => s !== status)
         : [...prev, status]
     );
   };
-  
+
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'Due Diligence':
@@ -78,20 +79,27 @@ export const DealsPage: React.FC = () => {
         return 'gray';
     }
   };
-  
+
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Investment Deals</h1>
           <p className="text-gray-600">Track and manage your investment pipeline</p>
         </div>
-        
-        <Button>
-          Add Deal
-        </Button>
+
+        <div className="flex flex-wrap gap-2">
+          <Link to="/payment">
+            <Button variant="primary" leftIcon={<DollarSign size={18} />}>
+              Payment Dashboard
+            </Button>
+          </Link>
+          <Button>
+            Add Deal
+          </Button>
+        </div>
       </div>
-      
+
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
@@ -107,7 +115,7 @@ export const DealsPage: React.FC = () => {
             </div>
           </CardBody>
         </Card>
-        
+
         <Card>
           <CardBody>
             <div className="flex items-center">
@@ -121,7 +129,7 @@ export const DealsPage: React.FC = () => {
             </div>
           </CardBody>
         </Card>
-        
+
         <Card>
           <CardBody>
             <div className="flex items-center">
@@ -135,7 +143,7 @@ export const DealsPage: React.FC = () => {
             </div>
           </CardBody>
         </Card>
-        
+
         <Card>
           <CardBody>
             <div className="flex items-center">
@@ -150,7 +158,7 @@ export const DealsPage: React.FC = () => {
           </CardBody>
         </Card>
       </div>
-      
+
       {/* Filters */}
       <div className="flex flex-col md:flex-row gap-4">
         <div className="w-full md:w-2/3">
@@ -162,7 +170,7 @@ export const DealsPage: React.FC = () => {
             fullWidth
           />
         </div>
-        
+
         <div className="w-full md:w-1/3">
           <div className="flex items-center gap-2">
             <Filter size={18} className="text-gray-500" />
@@ -181,7 +189,7 @@ export const DealsPage: React.FC = () => {
           </div>
         </div>
       </div>
-      
+
       {/* Deals table */}
       <Card>
         <CardHeader>
